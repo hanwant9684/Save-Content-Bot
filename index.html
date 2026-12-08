@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Telegram save and download bot | Save Restricted Content Bot</title>
+<meta name="description" content="Telegram bot that downloads media and messages from the links you send it. Free to try, with Premium plans for batches and unlimited use.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B6B57'/%3E%3Cpath d='M30 52l14 14 28-32' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F2; --surface:#FFFFFF; --ink:#16211B; --muted:#47574D; --line:#C6D2C9;
+  --accent:#1B6B57; --accent-dark:#124A3C; --amber:#E2A93B;
+  --head:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --body:'Newsreader',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+a{color:var(--accent-dark);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:2px}
+.wrap{width:min(100% - 2.5rem, 62rem);margin-inline:auto}
+header.site{border-bottom:1px solid var(--line);background:var(--surface)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;padding-block:1rem}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-size:.98rem}
+nav a{text-decoration:none;color:var(--muted);padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding-block:3rem 4rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem);max-width:18ch}
+h2{font-size:1.65rem;margin-top:2.6rem}
+h3{font-size:1.2rem;margin-top:1.8rem}
+p,ul,ol{max-width:68ch}
+.lede{font-size:1.3rem;color:var(--muted);max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-block;font-family:var(--head);font-weight:600;font-size:1rem;padding:.8rem 1.4rem;border-radius:6px;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn.alt{background:transparent;color:var(--accent-dark)}
+.btn.alt:hover{background:var(--accent-dark);color:#fff}
+.hero{padding-bottom:1rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);border-radius:6px;max-width:44rem}
+table{border-collapse:collapse;width:100%;font-family:var(--head);font-size:1rem;min-width:30rem}
+caption{text-align:left;padding:.9rem 1.1rem;font-weight:600;border-bottom:1px solid var(--line)}
+th,td{padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.92rem}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+tr.best td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.note{color:var(--muted);font-size:1rem}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.6rem;max-width:44rem;font-size:1.05rem}
+dl.facts dt{font-family:var(--head);font-weight:600}
+dl.facts dd{margin:0}
+.features li{margin-bottom:.45rem}
+footer.site{border-top:1px solid var(--line);background:var(--surface);font-size:1rem;color:var(--muted)}
+footer.site .wrap{padding-block:2rem;display:grid;gap:1rem}
+footer.site ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-size:.95rem}
+footer.site p{margin:0;max-width:none}
+.meta{color:var(--muted);font-family:var(--head);font-size:.95rem;margin-bottom:2rem}
+@media (max-width:30rem){ dl.facts{grid-template-columns:1fr} dl.facts dt{margin-top:.6rem} }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Save Restricted Content Bot</a>
+<nav aria-label="Main"><ul><li><a href="index.html" aria-current="page">Home</a></li><li><a href="terms.html">Terms of Service</a></li><li><a href="refund.html">Refund Policy</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+</div></header>
+<main><div class="wrap">
+
+<section class="hero">
+<h1>Save Telegram posts and media with one message.</h1>
+<p class="lede">Save Restricted Content Bot is a Telegram bot. Send it a link to a post, a range of posts or an album you have access to, and it sends the media and text back to you.</p>
+<div class="actions">
+<a class="btn" href="https://t.me/save_restricted_content004_bot">Open @save_restricted_content004_bot on Telegram</a>
+<a class="btn alt" href="#plans">See Premium plans</a>
+</div>
+</section>
+
+<h2>What the bot does</h2>
+<p>You paste a Telegram message link into the bot. It fetches the media or text at that link and delivers it to your chat, or to a channel you choose. You can use it for free, with up to 2 downloads per day and 5 per month, or upgrade to Premium for unlimited use.</p>
+<ul class="features">
+<li>Download single posts, albums and multiple links from Telegram.</li>
+<li>Process up to 1000 consecutive posts in one batch with <strong>/batch</strong> (Premium).</li>
+<li>Send up to 50 links at once with <strong>/mlinks</strong> (Premium).</li>
+<li>Choose which file types to download, such as video only or video and audio, with <strong>/filetypes</strong>.</li>
+<li>Deliver files to your own channel with <strong>/setdest</strong> (Premium).</li>
+<li>Add or remove text in captions with <strong>/capadd</strong> and <strong>/caprem</strong>.</li>
+</ul>
+
+<h2 id="plans">Premium plans</h2>
+<p>Premium is a one-time purchase for a fixed number of days. It does not renew automatically.</p>
+<div class="tablewrap">
+<table>
+<caption>Premium price list</caption>
+<thead><tr><th scope="col">Plan</th><th scope="col">Price (USD)</th><th scope="col">Price (INR)</th><th scope="col">Telegram Stars</th></tr></thead>
+<tbody><tr><td>10 days</td><td class="num">$3.99</td><td class="num">₹399</td><td class="num">300</td></tr><tr><td>30 days</td><td class="num">$5.99</td><td class="num">₹599</td><td class="num">500</td></tr><tr><td>60 days</td><td class="num">$11.99</td><td class="num">₹1,199</td><td class="num">1,000</td></tr><tr><td>90 days</td><td class="num">$17.99</td><td class="num">₹1,799</td><td class="num">1,500</td></tr><tr class="best"><td>365 days</td><td class="num">$70.99</td><td class="num">₹7,099</td><td class="num">6,000</td></tr></tbody>
+</table>
+</div>
+<p class="note">Prices may change. The price shown in the bot at checkout is the price you pay.</p>
+
+<h2>Payment methods</h2>
+<p>Choose a method in the bot when you pay. Premium activates automatically after the payment is confirmed.</p>
+<ul class="features">
+<li><strong>PayPal, in US dollars (USD).</strong> Pay with PayPal, a card or Apple Pay. This is the main option for customers outside India.</li>
+<li><strong>UPI, in Indian rupees (INR).</strong> Pay with GPay, PhonePe, Paytm, BHIM or net banking.</li>
+<li><strong>Telegram Stars.</strong> Pay directly inside Telegram.</li>
+<li><strong>Cryptocurrency.</strong> Pay through the crypto checkout shown in the bot.</li>
+</ul>
+<p class="note">Prices are final. No extra charges are added at checkout. Your bank or payment provider may apply its own currency conversion fee.</p>
+
+<h3>What Premium includes</h3>
+<ul class="features">
+<li>Unlimited downloads during the plan period</li>
+<li>Batch download up to 1000 posts and multi-link download up to 50 links</li>
+<li>Full album support</li>
+<li>File type filter and destination channel</li>
+<li>Faster download engine and caption tools</li>
+<li>Priority support</li>
+</ul>
+
+<h2>How to buy</h2>
+<ol>
+<li>Open the bot and send <strong>/upgrade</strong>.</li>
+<li>Choose a plan and a payment method shown in the bot.</li>
+<li>Complete the payment. Premium activates automatically and the bot sends you a confirmation message.</li>
+<li>Send <strong>/myinfo</strong> any time to see your plan and its expiry date.</li>
+</ol>
+<p>If you pay and Premium does not activate, see the <a href="refund.html">Refund Policy</a> or <a href="contact.html">contact us</a>.</p>
+
+<h2>Business details</h2>
+<dl class="facts">
+<dt>Service</dt><dd>Telegram bot subscription (digital service)</dd>
+<dt>Operated by</dt><dd>Hanwant Kumar</dd>
+<dt>Location</dt><dd>Jodhpur, India</dd>
+<dt>Bot</dt><dd><a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a></dd>
+<dt>Channel</dt><dd><a href="https://t.me/Wolfy004">https://t.me/Wolfy004</a></dd>
+<dt>Delivery</dt><dd>Instant, inside Telegram. Nothing is shipped.</dd>
+<dt>Support</dt><dd><a href="contact.html">Contact page</a></dd>
+</dl>
+
+<h2>Use the bot responsibly</h2>
+<p>Only save content you have the right to access and keep. You are responsible for respecting the rights of the people who created it. See the <a href="terms.html">Terms of Service</a> for the full rules.</p>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Save Restricted Content Bot is operated by Hanwant Kumar, Jodhpur, India. Contact: <a href="mailto:hanwant.beniwal63@gmail.com">hanwant.beniwal63@gmail.com</a></p>
+<ul><li><a href="terms.html">Terms of Service</a></li><li><a href="refund.html">Refund Policy</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="contact.html">Contact</a></li></ul>
+<p>This service is independent and is not affiliated with, endorsed by or sponsored by Telegram.</p>
+</div></footer>
+</body>
+</html>
