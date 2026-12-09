@@ -60,6 +60,35 @@ footer.site .wrap{padding-block:2rem;display:grid;gap:1rem}
 footer.site ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-size:.95rem}
 footer.site p{margin:0;max-width:none}
 .meta{color:var(--muted);font-family:var(--head);font-size:.95rem;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem;max-width:none;margin:1.4rem 0 .6rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem 1.3rem;display:flex;flex-direction:column;position:relative}
+.card h3{margin:0 0 .2rem;font-size:1.15rem}
+.card .price{font-family:var(--head);font-weight:700;font-size:2.2rem;letter-spacing:-.02em;line-height:1.1;margin:.5rem 0 .1rem}
+.card .sub{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+.card ul{padding-left:1.1rem;margin:0 0 1.2rem;font-size:1rem}
+.card li{margin-bottom:.25rem}
+.card .btn{text-align:center;margin-top:auto}
+.card .btn+.btn{margin-top:.6rem}
+.card.best{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--amber)}
+.tag{position:absolute;top:-.7rem;right:1rem;background:var(--amber);color:var(--ink);font-family:var(--head);font-weight:700;font-size:.78rem;padding:.2rem .6rem;border-radius:4px}
+.btn.small{padding:.6rem 1rem;font-size:.95rem}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--head);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+form.co{display:grid;gap:1.1rem;max-width:34rem}
+form.co label{font-family:var(--head);font-weight:600;font-size:.98rem;display:block;margin-bottom:.3rem}
+form.co select,form.co input[type=text]{width:100%;font:inherit;font-family:var(--head);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:1rem}
+.check input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.msg{padding:.9rem 1.1rem;border-radius:6px;font-family:var(--head);font-size:.98rem;max-width:34rem}
+.msg.err{background:#FDECEA;border:1px solid #E5A19A;color:#7A1F16}
+.msg.ok{background:#E8F4EE;border:1px solid #9CCBB5;color:#124A3C}
+.msg.info{background:#FFF6E0;border:1px solid #E7CB86;color:#5A4410}
+.receipt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem;max-width:36rem}
+.receipt dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;margin:0 0 1rem;font-family:var(--head);font-size:.98rem}
+.receipt dt{color:var(--muted)} .receipt dd{margin:0;word-break:break-all}
+[hidden]{display:none!important}
 @media (max-width:30rem){ dl.facts{grid-template-columns:1fr} dl.facts dt{margin-top:.6rem} }
 </style>
 </head>
@@ -79,7 +108,8 @@ footer.site p{margin:0;max-width:none}
 
 <h2>Delivery time</h2>
 <ul>
-<li>Delivery is automatic and usually takes under 5 minutes after the payment is confirmed.</li>
+<li><strong>Payments in the bot:</strong> delivery is automatic and usually takes under 5 minutes after the payment is confirmed.</li>
+<li><strong>Payments on the website:</strong> send us your payment receipt or screenshot and your Telegram user ID. We verify the payment and activate Premium, usually within 24 hours.</li>
 <li>The bot sends you a confirmation message in Telegram when Premium is active.</li>
 <li>Some payment methods, such as bank-based or crypto payments, can take longer to confirm. Premium starts as soon as the payment provider confirms the payment.</li>
 </ul>
@@ -88,7 +118,7 @@ footer.site p{margin:0;max-width:none}
 <p>The Service works anywhere Telegram is available. You need a Telegram account to use it.</p>
 
 <h2>If Premium does not activate</h2>
-<p>If your payment went through but Premium did not activate within 30 minutes, email <a href="mailto:hanwant.beniwal63@gmail.com">hanwant.beniwal63@gmail.com</a> or call <a href="tel:+918432333063">+91 8432333063</a> with your Telegram username or ID, the payment date, amount and transaction ID. We will activate it or refund you, as described in the <a href="refund.html">Cancellation and Refund Policy</a>.</p>
+<p>If you paid in the bot and Premium did not activate within 30 minutes, or you paid on the website and Premium is not active within 48 hours of sending us your receipt, email <a href="mailto:hanwant.beniwal63@gmail.com">hanwant.beniwal63@gmail.com</a> or call <a href="tel:+918432333063">+91 8432333063</a> with your Telegram username or ID, the payment date, amount and transaction ID. We will activate it or refund you, as described in the <a href="refund.html">Cancellation and Refund Policy</a>.</p>
 
 </div></main>
 <footer class="site"><div class="wrap">
@@ -96,5 +126,6 @@ footer.site p{margin:0;max-width:none}
 <ul><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Cancellation &amp; Refund</a></li><li><a href="shipping.html">Shipping &amp; Delivery</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul>
 <p>This service is independent and is not affiliated with, endorsed by or sponsored by Telegram.</p>
 </div></footer>
+
 </body>
 </html>

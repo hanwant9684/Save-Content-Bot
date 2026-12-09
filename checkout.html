@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | Save Restricted Content Bot</title>
+<meta name="description" content="Buy a Premium plan for the Save Restricted Content Bot with PayPal or a card.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%231B6B57'/%3E%3Cpath d='M30 52l14 14 28-32' fill='none' stroke='white' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Schibsted+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F2F5F2; --surface:#FFFFFF; --ink:#16211B; --muted:#47574D; --line:#C6D2C9;
+  --accent:#1B6B57; --accent-dark:#124A3C; --amber:#E2A93B;
+  --head:'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --body:'Newsreader',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:1.125rem;line-height:1.65}
+a{color:var(--accent-dark);text-underline-offset:3px}
+a:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:2px}
+.wrap{width:min(100% - 2.5rem, 62rem);margin-inline:auto}
+header.site{border-bottom:1px solid var(--line);background:var(--surface)}
+header.site .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem 2rem;padding-block:1rem}
+.brand{font-family:var(--head);font-weight:700;font-size:1.15rem;color:var(--ink);text-decoration:none}
+nav ul{display:flex;flex-wrap:wrap;gap:.25rem 1.4rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-size:.98rem}
+nav a{text-decoration:none;color:var(--muted);padding:.2rem 0;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--accent)}
+main{padding-block:3rem 4rem}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0 0 .6em;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,5.5vw,3.4rem);max-width:18ch}
+h2{font-size:1.65rem;margin-top:2.6rem}
+h3{font-size:1.2rem;margin-top:1.8rem}
+p,ul,ol{max-width:68ch}
+.lede{font-size:1.3rem;color:var(--muted);max-width:52ch}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.btn{display:inline-block;font-family:var(--head);font-weight:600;font-size:1rem;padding:.8rem 1.4rem;border-radius:6px;text-decoration:none;border:2px solid var(--accent);background:var(--accent);color:#fff}
+.btn:hover{background:var(--accent-dark);border-color:var(--accent-dark);color:#fff}
+.btn.alt{background:transparent;color:var(--accent-dark)}
+.btn.alt:hover{background:var(--accent-dark);color:#fff}
+.hero{padding-bottom:1rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);background:var(--surface);border-radius:6px;max-width:44rem}
+table{border-collapse:collapse;width:100%;font-family:var(--head);font-size:1rem;min-width:30rem}
+caption{text-align:left;padding:.9rem 1.1rem;font-weight:600;border-bottom:1px solid var(--line)}
+th,td{padding:.8rem 1.1rem;text-align:left;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--muted);font-size:.92rem}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums}
+tr.best td:first-child{box-shadow:inset 4px 0 0 var(--amber)}
+.note{color:var(--muted);font-size:1rem}
+dl.facts{display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1.6rem;max-width:44rem;font-size:1.05rem}
+dl.facts dt{font-family:var(--head);font-weight:600}
+dl.facts dd{margin:0}
+.features li{margin-bottom:.45rem}
+footer.site{border-top:1px solid var(--line);background:var(--surface);font-size:1rem;color:var(--muted)}
+footer.site .wrap{padding-block:2rem;display:grid;gap:1rem}
+footer.site ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-size:.95rem}
+footer.site p{margin:0;max-width:none}
+.meta{color:var(--muted);font-family:var(--head);font-size:.95rem;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem;max-width:none;margin:1.4rem 0 .6rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem 1.3rem;display:flex;flex-direction:column;position:relative}
+.card h3{margin:0 0 .2rem;font-size:1.15rem}
+.card .price{font-family:var(--head);font-weight:700;font-size:2.2rem;letter-spacing:-.02em;line-height:1.1;margin:.5rem 0 .1rem}
+.card .sub{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+.card ul{padding-left:1.1rem;margin:0 0 1.2rem;font-size:1rem}
+.card li{margin-bottom:.25rem}
+.card .btn{text-align:center;margin-top:auto}
+.card .btn+.btn{margin-top:.6rem}
+.card.best{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--amber)}
+.tag{position:absolute;top:-.7rem;right:1rem;background:var(--amber);color:var(--ink);font-family:var(--head);font-weight:700;font-size:.78rem;padding:.2rem .6rem;border-radius:4px}
+.btn.small{padding:.6rem 1rem;font-size:.95rem}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--head);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+form.co{display:grid;gap:1.1rem;max-width:34rem}
+form.co label{font-family:var(--head);font-weight:600;font-size:.98rem;display:block;margin-bottom:.3rem}
+form.co select,form.co input[type=text]{width:100%;font:inherit;font-family:var(--head);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:1rem}
+.check input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.msg{padding:.9rem 1.1rem;border-radius:6px;font-family:var(--head);font-size:.98rem;max-width:34rem}
+.msg.err{background:#FDECEA;border:1px solid #E5A19A;color:#7A1F16}
+.msg.ok{background:#E8F4EE;border:1px solid #9CCBB5;color:#124A3C}
+.msg.info{background:#FFF6E0;border:1px solid #E7CB86;color:#5A4410}
+.receipt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem;max-width:36rem}
+.receipt dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;margin:0 0 1rem;font-family:var(--head);font-size:.98rem}
+.receipt dt{color:var(--muted)} .receipt dd{margin:0;word-break:break-all}
+[hidden]{display:none!important}
+@media (max-width:30rem){ dl.facts{grid-template-columns:1fr} dl.facts dt{margin-top:.6rem} }
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+<a class="brand" href="index.html">Save Restricted Content Bot</a>
+<nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="index.html#plans">Pricing</a></li><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Cancellation &amp; Refund</a></li><li><a href="shipping.html">Shipping &amp; Delivery</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul></nav>
+</div></header>
+<main><div class="wrap">
+
+<h1>Checkout</h1>
+<p class="lede">Buy a Premium plan with PayPal or a card. It takes about a minute.</p>
+
+<div id="notready" class="msg info" hidden>Website checkout is not switched on yet. You can buy Premium right now in the bot: open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a> and send /upgrade.</div>
+
+<div id="checkout-area">
+<form class="co" id="co" onsubmit="return false" novalidate>
+<div>
+<label for="plan">1. Choose your plan</label>
+<select id="plan">
+<option value="10">Premium - 10 days - $3.99</option>
+<option value="30">Premium - 30 days - $5.99</option>
+<option value="60">Premium - 60 days - $11.99</option>
+<option value="90">Premium - 90 days - $17.99</option>
+<option value="365">Premium - 365 days - $70.99</option>
+</select>
+</div>
+<div>
+<label for="tgid">2. Your Telegram user ID</label>
+<input type="text" id="tgid" inputmode="numeric" autocomplete="off" placeholder="for example 123456789">
+<p class="hint">Open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a> and send <strong>/myinfo</strong>. Copy the number next to "ID". Premium is activated on this account, so please check it carefully.</p>
+</div>
+<div class="check">
+<input type="checkbox" id="agree">
+<label for="agree" style="font-weight:400;margin:0">3. I have read and agree to the <a href="terms.html">Terms and Conditions</a> and the <a href="refund.html">Cancellation and Refund Policy</a>.</label>
+</div>
+<div id="err" class="msg err" hidden></div>
+<div>
+<p class="note" style="margin:0 0 .6rem">4. Pay with PayPal or a card. Total: <strong id="total">$3.99 USD</strong></p>
+<div id="paypal-buttons"></div>
+</div>
+</form>
+<p class="note">Payments are processed by PayPal. We never see your card details. Prefer the bot? <a href="https://t.me/save_restricted_content004_bot">Open @save_restricted_content004_bot</a> and send /upgrade.</p>
+</div>
+
+<section id="done" hidden>
+<div class="msg ok" style="margin-bottom:1.2rem"><strong>Thank you. Your payment was received by PayPal.</strong></div>
+<div class="receipt">
+<dl>
+<dt>Plan</dt><dd id="r-plan"></dd>
+<dt>Amount</dt><dd id="r-amt"></dd>
+<dt>PayPal transaction ID</dt><dd id="r-txn"></dd>
+<dt>Paid by</dt><dd id="r-payer"></dd>
+<dt>Telegram user ID</dt><dd id="r-tg"></dd>
+</dl>
+<h3 style="margin-top:0">Last step: send us your receipt</h3>
+<p>To activate Premium, send your PayPal receipt or a screenshot of this page, together with your Telegram user ID, to us by email or on Telegram. We verify the payment and activate Premium, usually within 24 hours. The bot will message you when it is active.</p>
+<div class="actions" style="margin-top:1rem">
+<a class="btn" id="mail" href="mailto:hanwant.beniwal63@gmail.com">Email the receipt</a>
+<a class="btn alt" href="https://t.me/Wolfy0046">Message on Telegram</a>
+</div>
+<p class="note" style="margin-top:1rem">Please keep this transaction ID. PayPal also emails you a receipt.</p>
+</div>
+</section>
+
+</div></main>
+<footer class="site"><div class="wrap">
+<p>Save Restricted Content Bot is operated by Hanwant Kumar, Jodhpur, India.<br>Email: <a href="mailto:hanwant.beniwal63@gmail.com">hanwant.beniwal63@gmail.com</a> &nbsp;|&nbsp; Phone: <a href="tel:+918432333063">+91 8432333063</a></p>
+<ul><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Cancellation &amp; Refund</a></li><li><a href="shipping.html">Shipping &amp; Delivery</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul>
+<p>This service is independent and is not affiliated with, endorsed by or sponsored by Telegram.</p>
+</div></footer>
+<script>
+(function(){
+  var CLIENT_ID = "__PAYPAL_CLIENT_ID__";
+  var EMAIL = "hanwant.beniwal63@gmail.com";
+  var PLANS = {"10":"3.99","30":"5.99","60":"11.99","90":"17.99","365":"70.99"};
+  var $ = function(id){ return document.getElementById(id); };
+  var planEl=$("plan"), tgEl=$("tgid"), agreeEl=$("agree"), errEl=$("err");
+
+  var q = new URLSearchParams(location.search).get("plan");
+  if (q && PLANS[q]) planEl.value = q;
+  function total(){ $("total").textContent = "$" + PLANS[planEl.value] + " USD"; }
+  planEl.addEventListener("change", total); total();
+
+  function showErr(m){ errEl.textContent = m; errEl.hidden = false; }
+  function clearErr(){ errEl.hidden = true; }
+  [planEl,tgEl,agreeEl].forEach(function(e){ e.addEventListener("input", clearErr); });
+
+  function valid(){
+    var id = tgEl.value.trim();
+    if (!/^[0-9]{5,15}$/.test(id)) { showErr("Enter your Telegram user ID using digits only. Send /myinfo to the bot to see it."); return false; }
+    if (!agreeEl.checked) { showErr("Please tick the box to accept the terms."); return false; }
+    return true;
+  }
+
+  if (!CLIENT_ID || CLIENT_ID.indexOf("__") === 0) {
+    $("notready").hidden = false; $("checkout-area").hidden = true; return;
+  }
+
+  var s = document.createElement("script");
+  s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(CLIENT_ID) + "&currency=USD&intent=capture";
+  s.onerror = function(){ showErr("PayPal could not be loaded. Please check your connection or buy in the bot."); };
+  s.onload = function(){
+    paypal.Buttons({
+      style: { layout: "vertical", shape: "rect", label: "pay" },
+      onClick: function(data, actions){ return valid() ? actions.resolve() : actions.reject(); },
+      createOrder: function(data, actions){
+        var days = planEl.value, tg = tgEl.value.trim();
+        return actions.order.create({
+          purchase_units: [{
+            description: "Wolfy Bot Premium \u2014 " + days + " days",
+            custom_id: "web_" + tg + "_" + days,
+            amount: { currency_code: "USD", value: PLANS[days] }
+          }]
+        });
+      },
+      onApprove: function(data, actions){
+        return actions.order.capture().then(function(d){
+          var pu = (d.purchase_units && d.purchase_units[0]) || {};
+          var cap = (pu.payments && pu.payments.captures && pu.payments.captures[0]) || {};
+          var days = planEl.value, tg = tgEl.value.trim();
+          var amt = cap.amount ? (cap.amount.value + " " + cap.amount.currency_code) : (PLANS[days] + " USD");
+          var txn = cap.id || d.id;
+          var payer = ((d.payer && d.payer.name) ? (d.payer.name.given_name + " " + d.payer.name.surname) : "") +
+                      ((d.payer && d.payer.email_address) ? " (" + d.payer.email_address + ")" : "");
+          $("r-plan").textContent = "Premium - " + days + " days";
+          $("r-amt").textContent = amt;
+          $("r-txn").textContent = txn;
+          $("r-payer").textContent = payer || "PayPal account";
+          $("r-tg").textContent = tg;
+          var body = "Hello,\n\nI paid for Premium on your website.\n\nPlan: " + days + " days\nAmount: " + amt +
+                     "\nPayPal transaction ID: " + txn + "\nTelegram user ID: " + tg +
+                     "\n\nMy payment receipt / screenshot is attached.\n";
+          $("mail").href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Premium payment " + txn + " - Telegram ID " + tg) + "&body=" + encodeURIComponent(body);
+          $("checkout-area").hidden = true; $("done").hidden = false;
+          window.scrollTo(0,0);
+        });
+      },
+      onError: function(){ showErr("The payment could not be completed. You have not been charged unless PayPal shows a receipt. Please try again or buy in the bot."); }
+    }).render("#paypal-buttons");
+  };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

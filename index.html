@@ -60,6 +60,35 @@ footer.site .wrap{padding-block:2rem;display:grid;gap:1rem}
 footer.site ul{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;list-style:none;margin:0;padding:0;font-family:var(--head);font-size:.95rem}
 footer.site p{margin:0;max-width:none}
 .meta{color:var(--muted);font-family:var(--head);font-size:.95rem;margin-bottom:2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(15.5rem,1fr));gap:1rem;max-width:none;margin:1.4rem 0 .6rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem 1.3rem;display:flex;flex-direction:column;position:relative}
+.card h3{margin:0 0 .2rem;font-size:1.15rem}
+.card .price{font-family:var(--head);font-weight:700;font-size:2.2rem;letter-spacing:-.02em;line-height:1.1;margin:.5rem 0 .1rem}
+.card .sub{color:var(--muted);font-size:.98rem;margin:0 0 1rem}
+.card ul{padding-left:1.1rem;margin:0 0 1.2rem;font-size:1rem}
+.card li{margin-bottom:.25rem}
+.card .btn{text-align:center;margin-top:auto}
+.card .btn+.btn{margin-top:.6rem}
+.card.best{border-color:var(--accent);box-shadow:inset 0 3px 0 var(--amber)}
+.tag{position:absolute;top:-.7rem;right:1rem;background:var(--amber);color:var(--ink);font-family:var(--head);font-weight:700;font-size:.78rem;padding:.2rem .6rem;border-radius:4px}
+.btn.small{padding:.6rem 1rem;font-size:.95rem}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:2.6rem;margin-bottom:1rem}
+.steps li::before{content:counter(s);position:absolute;left:0;top:.05rem;width:1.9rem;height:1.9rem;border-radius:50%;background:var(--accent);color:#fff;font-family:var(--head);font-weight:700;display:grid;place-items:center;font-size:.95rem}
+form.co{display:grid;gap:1.1rem;max-width:34rem}
+form.co label{font-family:var(--head);font-weight:600;font-size:.98rem;display:block;margin-bottom:.3rem}
+form.co select,form.co input[type=text]{width:100%;font:inherit;font-family:var(--head);padding:.7rem .8rem;border:1.5px solid var(--line);border-radius:6px;background:var(--surface);color:var(--ink)}
+form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
+.check{display:flex;gap:.6rem;align-items:flex-start;font-size:1rem}
+.check input{margin-top:.35rem;width:1.1rem;height:1.1rem}
+.msg{padding:.9rem 1.1rem;border-radius:6px;font-family:var(--head);font-size:.98rem;max-width:34rem}
+.msg.err{background:#FDECEA;border:1px solid #E5A19A;color:#7A1F16}
+.msg.ok{background:#E8F4EE;border:1px solid #9CCBB5;color:#124A3C}
+.msg.info{background:#FFF6E0;border:1px solid #E7CB86;color:#5A4410}
+.receipt{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:1.4rem;max-width:36rem}
+.receipt dl{display:grid;grid-template-columns:max-content 1fr;gap:.4rem 1.2rem;margin:0 0 1rem;font-family:var(--head);font-size:.98rem}
+.receipt dt{color:var(--muted)} .receipt dd{margin:0;word-break:break-all}
+[hidden]{display:none!important}
 @media (max-width:30rem){ dl.facts{grid-template-columns:1fr} dl.facts dt{margin-top:.6rem} }
 </style>
 </head>
@@ -71,19 +100,116 @@ footer.site p{margin:0;max-width:none}
 <main><div class="wrap">
 
 <section class="hero">
-<h1>Save Telegram posts and media with one message.</h1>
-<p class="lede">Save Restricted Content Bot is a Telegram bot. Send it a link to a post, a range of posts or an album you have access to, and it sends the media and text back to you.</p>
+<h1>Premium for the Telegram save-and-download bot.</h1>
+<p class="lede">Save Restricted Content Bot downloads media and messages from the Telegram links you send it. Pick a Premium plan below, pay securely with PayPal, and get unlimited use.</p>
 <div class="actions">
-<a class="btn" href="https://t.me/save_restricted_content004_bot">Open @save_restricted_content004_bot on Telegram</a>
-<a class="btn alt" href="#plans">See Premium plans</a>
+<a class="btn" href="#plans">Buy Premium</a>
+<a class="btn alt" href="https://t.me/save_restricted_content004_bot">Try the free bot</a>
 </div>
 </section>
 
+<h2 id="plans">Premium plans</h2>
+<p>Premium is a one-time purchase for a fixed number of days. It does not renew automatically. Prices are in US dollars (USD) and include everything you pay on this website.</p>
+<div class="grid">
+<article class="card">
+<h3>Free</h3>
+<p class="price">$0</p>
+<p class="sub">try it in the bot</p>
+<ul>
+<li>2 downloads per day</li>
+<li>5 downloads per month</li>
+<li>Single links and albums</li>
+</ul>
+<a class="btn alt" href="https://t.me/save_restricted_content004_bot">Open the bot</a>
+</article>
+<article class="card">
+<h3>Premium - 10 days</h3>
+<p class="price">$3.99</p>
+<p class="sub">about $0.40 per day &middot; or &#8377;399 by UPI in the bot</p>
+<ul>
+<li>Unlimited downloads</li>
+<li>Batch up to 1000 posts</li>
+<li>Multi-link, albums, file-type filter</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="checkout.html?plan=10">Buy now</a>
+<a class="btn alt small" href="https://t.me/save_restricted_content004_bot">Buy in the bot</a>
+</article><article class="card">
+<h3>Premium - 30 days</h3>
+<p class="price">$5.99</p>
+<p class="sub">about $0.20 per day &middot; or &#8377;599 by UPI in the bot</p>
+<ul>
+<li>Unlimited downloads</li>
+<li>Batch up to 1000 posts</li>
+<li>Multi-link, albums, file-type filter</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="checkout.html?plan=30">Buy now</a>
+<a class="btn alt small" href="https://t.me/save_restricted_content004_bot">Buy in the bot</a>
+</article><article class="card">
+<h3>Premium - 60 days</h3>
+<p class="price">$11.99</p>
+<p class="sub">about $0.20 per day &middot; or &#8377;1,199 by UPI in the bot</p>
+<ul>
+<li>Unlimited downloads</li>
+<li>Batch up to 1000 posts</li>
+<li>Multi-link, albums, file-type filter</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="checkout.html?plan=60">Buy now</a>
+<a class="btn alt small" href="https://t.me/save_restricted_content004_bot">Buy in the bot</a>
+</article><article class="card">
+<h3>Premium - 90 days</h3>
+<p class="price">$17.99</p>
+<p class="sub">about $0.20 per day &middot; or &#8377;1,799 by UPI in the bot</p>
+<ul>
+<li>Unlimited downloads</li>
+<li>Batch up to 1000 posts</li>
+<li>Multi-link, albums, file-type filter</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="checkout.html?plan=90">Buy now</a>
+<a class="btn alt small" href="https://t.me/save_restricted_content004_bot">Buy in the bot</a>
+</article><article class="card best"><span class="tag">Best value</span>
+<h3>Premium - 365 days</h3>
+<p class="price">$70.99</p>
+<p class="sub">about $0.19 per day &middot; or &#8377;7,099 by UPI in the bot</p>
+<ul>
+<li>Unlimited downloads</li>
+<li>Batch up to 1000 posts</li>
+<li>Multi-link, albums, file-type filter</li>
+<li>Priority support</li>
+</ul>
+<a class="btn" href="checkout.html?plan=365">Buy now</a>
+<a class="btn alt small" href="https://t.me/save_restricted_content004_bot">Buy in the bot</a>
+</article>
+</div>
+<p class="note">Every plan includes the same features. Longer plans cost less per day. Prices may change. The price at checkout is the price you pay.</p>
+
+<h2>How to buy</h2>
+<p>You can buy Premium in two ways.</p>
+<h3>Option 1: in the bot (automatic)</h3>
+<ol class="steps">
+<li>Open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a> and send <strong>/upgrade</strong>.</li>
+<li>Choose a plan and a payment method: PayPal, UPI, Telegram Stars or crypto.</li>
+<li>Premium activates automatically and the bot sends you a confirmation message.</li>
+</ol>
+<h3>Option 2: on this website (PayPal)</h3>
+<ol class="steps">
+<li>Press <strong>Buy now</strong> on a plan.</li>
+<li>Enter your Telegram user ID. Send <strong>/myinfo</strong> to the bot to see it.</li>
+<li>Pay with PayPal or a card. The page then shows your payment confirmation and transaction ID.</li>
+<li>Email or message us your payment receipt or screenshot together with your Telegram ID.</li>
+<li>We check the payment and activate Premium, usually within 24 hours. The bot messages you when it is active.</li>
+</ol>
+<p>Problems with a payment? See the <a href="refund.html">Cancellation and Refund Policy</a> or <a href="contact.html">contact us</a>.</p>
+
 <h2>About us</h2>
 <p>Save Restricted Content Bot is a service run by Hanwant Kumar, an individual developer based in Jodhpur, India. We provide a Telegram bot that helps people download and forward media and messages from Telegram links they have access to. The free plan has daily limits. Paid Premium plans remove the limits and add extra features.</p>
+<p>On PayPal receipts the Premium plan appears as "Wolfy Bot Premium". This is the same service.</p>
 
 <h2>What the bot does</h2>
-<p>You paste a Telegram message link into the bot. It fetches the media or text at that link and delivers it to your chat, or to a channel you choose. You can use it for free, with up to 2 downloads per day and 5 per month, or upgrade to Premium for unlimited use.</p>
+<p>You paste a Telegram message link into the bot. It fetches the media or text at that link and delivers it to your chat. You can use it for free, with up to 2 downloads per day and 5 per month, or upgrade to Premium for unlimited use.</p>
 <ul class="features">
 <li>Download single posts, albums and multiple links from Telegram.</li>
 <li>Process up to 1000 consecutive posts in one batch with <strong>/batch</strong> (Premium).</li>
@@ -92,45 +218,12 @@ footer.site p{margin:0;max-width:none}
 <li>Add or remove text in captions with <strong>/capadd</strong> and <strong>/caprem</strong>.</li>
 </ul>
 
-<h2 id="plans">Pricing</h2>
-<p>The bot is free to try. Premium is a one-time purchase for a fixed number of days and does not renew automatically. Prices are in US dollars (USD), Indian rupees (INR) or Telegram Stars.</p>
-<div class="tablewrap">
-<table>
-<caption>Premium price list</caption>
-<thead><tr><th scope="col">Plan</th><th scope="col">Price (USD)</th><th scope="col">Price (INR)</th><th scope="col">Telegram Stars</th></tr></thead>
-<tbody><tr><td>Free plan (2 downloads per day, 5 per month)</td><td class="num">$0</td><td class="num">₹0</td><td class="num">0</td></tr><tr><td>10 days</td><td class="num">$3.99</td><td class="num">₹399</td><td class="num">300</td></tr><tr><td>30 days</td><td class="num">$5.99</td><td class="num">₹599</td><td class="num">500</td></tr><tr><td>60 days</td><td class="num">$11.99</td><td class="num">₹1,199</td><td class="num">1,000</td></tr><tr><td>90 days</td><td class="num">$17.99</td><td class="num">₹1,799</td><td class="num">1,500</td></tr><tr class="best"><td>365 days</td><td class="num">$70.99</td><td class="num">₹7,099</td><td class="num">6,000</td></tr></tbody>
-</table>
-</div>
-<p class="note">Prices may change. The price shown in the bot at checkout is the price you pay.</p>
-
 <h2>Payment methods</h2>
-<p>Choose a method in the bot when you pay. Premium activates automatically after the payment is confirmed.</p>
 <ul class="features">
-<li><strong>PayPal, in US dollars (USD).</strong> Pay with PayPal, a card or Apple Pay. This is the main option for customers outside India.</li>
-<li><strong>UPI, in Indian rupees (INR).</strong> Pay with GPay, PhonePe, Paytm, BHIM or net banking.</li>
-<li><strong>Telegram Stars.</strong> Pay directly inside Telegram.</li>
-<li><strong>Cryptocurrency.</strong> Pay through the crypto checkout shown in the bot.</li>
+<li><strong>On this website:</strong> PayPal or card, in US dollars (USD).</li>
+<li><strong>In the bot:</strong> PayPal (USD), UPI (INR), Telegram Stars and cryptocurrency.</li>
 </ul>
-<p class="note">Prices are final. No extra charges are added at checkout. Your bank or payment provider may apply its own currency conversion fee.</p>
-
-<h3>What Premium includes</h3>
-<ul class="features">
-<li>Unlimited downloads during the plan period</li>
-<li>Batch download up to 1000 posts and multi-link download up to 50 links</li>
-<li>Full album support</li>
-<li>File type filter</li>
-<li>Faster download engine and caption tools</li>
-<li>Priority support</li>
-</ul>
-
-<h2>How to buy</h2>
-<ol>
-<li>Open the bot and send <strong>/upgrade</strong>.</li>
-<li>Choose a plan and a payment method shown in the bot.</li>
-<li>Complete the payment. Premium activates automatically and the bot sends you a confirmation message.</li>
-<li>Send <strong>/myinfo</strong> any time to see your plan and its expiry date.</li>
-</ol>
-<p>If you pay and Premium does not activate, see the <a href="refund.html">Cancellation and Refund Policy</a> or <a href="contact.html">contact us</a>.</p>
+<p class="note">Some payment methods in the bot add a payment processing fee. The bot shows the exact total before you pay. Your bank may also apply its own currency conversion fee.</p>
 
 <h2>Business details</h2>
 <dl class="facts">
@@ -139,10 +232,9 @@ footer.site p{margin:0;max-width:none}
 <dt>Location</dt><dd>Jodhpur, India</dd>
 <dt>Email</dt><dd><a href="mailto:hanwant.beniwal63@gmail.com">hanwant.beniwal63@gmail.com</a></dd>
 <dt>Phone</dt><dd><a href="tel:+918432333063">+91 8432333063</a></dd>
+<dt>Telegram</dt><dd><a href="https://t.me/Wolfy0046">@Wolfy0046</a></dd>
 <dt>Bot</dt><dd><a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a></dd>
-<dt>Channel</dt><dd><a href="https://t.me/Wolfy004">https://t.me/Wolfy004</a></dd>
-<dt>Delivery</dt><dd>Instant, inside Telegram. Nothing is shipped. See the <a href="shipping.html">Shipping &amp; Delivery policy</a>.</dd>
-<dt>Support</dt><dd><a href="contact.html">Contact Us</a></dd>
+<dt>Delivery</dt><dd>Digital, inside Telegram. Nothing is shipped. See <a href="shipping.html">Shipping &amp; Delivery</a>.</dd>
 </dl>
 
 <h2>Use the bot responsibly</h2>
@@ -154,5 +246,6 @@ footer.site p{margin:0;max-width:none}
 <ul><li><a href="terms.html">Terms &amp; Conditions</a></li><li><a href="refund.html">Cancellation &amp; Refund</a></li><li><a href="shipping.html">Shipping &amp; Delivery</a></li><li><a href="privacy.html">Privacy Policy</a></li><li><a href="contact.html">Contact Us</a></li></ul>
 <p>This service is independent and is not affiliated with, endorsed by or sponsored by Telegram.</p>
 </div></footer>
+
 </body>
 </html>
