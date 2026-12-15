@@ -100,26 +100,30 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
 <main><div class="wrap">
 
 <h1>Checkout</h1>
-<p class="lede">Buy a Premium plan with PayPal or a card. It takes about a minute.</p>
+<p class="lede">Buy a Premium plan with PayPal or a card. After paying, send us your receipt and we activate Premium on your Telegram account.</p>
 
-<div id="notready" class="msg info" hidden>Website checkout is temporarily unavailable while our PayPal account is being verified. You can buy Premium in the bot with UPI, Telegram Stars or cryptocurrency: open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a> and send /upgrade.</div>
+<div id="notready" class="msg info" hidden>Website checkout is not available right now. You can buy Premium in the bot: open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a> and send /upgrade.</div>
 
 <div id="checkout-area">
 <form class="co" id="co" onsubmit="return false" novalidate>
 <div>
 <label for="plan">1. Choose your plan</label>
 <select id="plan">
-<option value="10">Premium - 10 days - $3.99</option>
-<option value="30">Premium - 30 days - $5.99</option>
-<option value="60">Premium - 60 days - $11.99</option>
-<option value="90">Premium - 90 days - $17.99</option>
-<option value="365">Premium - 365 days - $70.99</option>
+<option value="10">Premium - 10 days</option>
+<option value="30">Premium - 30 days</option>
+<option value="60">Premium - 60 days</option>
+<option value="90">Premium - 90 days</option>
+<option value="365">Premium - 365 days</option>
 </select>
 </div>
 <div>
 <label for="tgid">2. Your Telegram user ID</label>
 <input type="text" id="tgid" inputmode="numeric" autocomplete="off" placeholder="for example 123456789">
-<p class="hint">Open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a> and send <strong>/myinfo</strong>. Copy the number next to "ID". Premium is activated on this account, so please check it carefully.</p>
+<p class="hint">Open <a href="https://t.me/save_restricted_content004_bot">@save_restricted_content004_bot</a>, press Start, and send <strong>/myinfo</strong>. Copy the number next to "ID". Premium is activated on this account, so please check it carefully.</p>
+</div>
+<div>
+<label for="tgid2">Type your Telegram user ID again</label>
+<input type="text" id="tgid2" inputmode="numeric" autocomplete="off" placeholder="same number">
 </div>
 <div class="check">
 <input type="checkbox" id="agree">
@@ -127,7 +131,8 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
 </div>
 <div id="err" class="msg err" hidden></div>
 <div>
-<p class="note" style="margin:0 0 .6rem">4. Pay with PayPal or a card. Total: <strong id="total">$3.99 USD</strong></p>
+<p class="note" style="margin:0 0 .3rem">4. Pay with PayPal or a card.</p>
+<p style="margin:0 0 .6rem;font-family:var(--head);font-size:.98rem">Plan price <span id="p-base">$0.00</span> + processing fee <span id="p-fee">$0.00</span> = <strong id="total">$0.00 USD</strong></p>
 <div id="paypal-buttons"></div>
 </div>
 </form>
@@ -145,15 +150,14 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
 <dt>Telegram user ID</dt><dd id="r-tg"></dd>
 </dl>
 <h3 style="margin-top:0">Last step: send us your receipt</h3>
-<p>To activate Premium, send your PayPal receipt or a screenshot of this page, together with your Telegram user ID, to us by email or on Telegram. We verify the payment and activate Premium, usually within 24 hours. The bot will message you when it is active.</p>
+<p>Please send your PayPal receipt, or a screenshot of this page, together with your Telegram user ID, to us by email or on Telegram. We check the payment and activate Premium, usually within 24 hours. The bot will message you when it is active.</p>
 <div class="actions" style="margin-top:1rem">
 <a class="btn" id="mail" href="mailto:hanwant.beniwal63@gmail.com">Email the receipt</a>
 <a class="btn alt" href="https://t.me/Wolfy0046">Message on Telegram</a>
 </div>
-<p class="note" style="margin-top:1rem">Please keep this transaction ID. PayPal also emails you a receipt.</p>
+<p class="note" style="margin-top:1rem">PayPal also emails you a receipt. Keep your transaction ID. Telegram: @Wolfy0046</p>
 </div>
 </section>
-
 </div></main>
 <footer class="site"><div class="wrap">
 <p>Save Content Bot is operated by Hanwant Kumar, Jodhpur, India.<br>Email: <a href="mailto:hanwant.beniwal63@gmail.com">hanwant.beniwal63@gmail.com</a></p>
@@ -163,23 +167,34 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
 <script>
 (function(){
   var CLIENT_ID = "__PAYPAL_CLIENT_ID__";
-  var EMAIL = "hanwant.beniwal63@gmail.com";
-  var PLANS = {"10":"3.99","30":"5.99","60":"11.99","90":"17.99","365":"70.99"};
+  var EMAIL     = "hanwant.beniwal63@gmail.com";
+  var BRAND     = "Save Content Bot";
+  var FEE_PERCENT = 10, FEE_FIXED = 0.45;      /* processing fee; set both to 0 for no fee. Keep the same as the bot's paypal_total() */
+  var PLANS = {"10":3.99,"30":5.99,"60":11.99,"90":17.99,"365":70.99};
   var $ = function(id){ return document.getElementById(id); };
-  var planEl=$("plan"), tgEl=$("tgid"), agreeEl=$("agree"), errEl=$("err");
+  var planEl=$("plan"), tgEl=$("tgid"), tg2El=$("tgid2"), agreeEl=$("agree"), errEl=$("err");
+
+  function r2(x){ return Math.round((x + 1e-9) * 100) / 100; }
+  function fee(base){ return (FEE_PERCENT || FEE_FIXED) ? r2(base * FEE_PERCENT / 100 + FEE_FIXED) : 0; }
+  function money(x){ return "$" + x.toFixed(2); }
 
   var q = new URLSearchParams(location.search).get("plan");
   if (q && PLANS[q]) planEl.value = q;
-  function total(){ $("total").textContent = "$" + PLANS[planEl.value] + " USD"; }
-  planEl.addEventListener("change", total); total();
+  function refresh(){
+    var base = PLANS[planEl.value], f = fee(base);
+    $("p-base").textContent = money(base); $("p-fee").textContent = money(f);
+    $("total").textContent = money(r2(base + f)) + " USD";
+  }
+  planEl.addEventListener("change", refresh); refresh();
 
   function showErr(m){ errEl.textContent = m; errEl.hidden = false; }
   function clearErr(){ errEl.hidden = true; }
-  [planEl,tgEl,agreeEl].forEach(function(e){ e.addEventListener("input", clearErr); });
+  [planEl,tgEl,tg2El,agreeEl].forEach(function(e){ e.addEventListener("input", clearErr); });
 
   function valid(){
     var id = tgEl.value.trim();
     if (!/^[0-9]{5,15}$/.test(id)) { showErr("Enter your Telegram user ID using digits only. Send /myinfo to the bot to see it."); return false; }
+    if (tg2El.value.trim() !== id) { showErr("The two Telegram user IDs do not match. Please check them."); return false; }
     if (!agreeEl.checked) { showErr("Please tick the box to accept the terms."); return false; }
     return true;
   }
@@ -189,7 +204,7 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
   }
 
   var s = document.createElement("script");
-  s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(CLIENT_ID) + "&currency=USD&intent=capture";
+  s.src = "https://www.paypal.com/sdk/js?client-id=" + encodeURIComponent(CLIENT_ID) + "&currency=USD&intent=capture&components=buttons";
   s.onerror = function(){ showErr("PayPal could not be loaded. Please check your connection or buy in the bot."); };
   s.onload = function(){
     paypal.Buttons({
@@ -197,12 +212,21 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
       onClick: function(data, actions){ return valid() ? actions.resolve() : actions.reject(); },
       createOrder: function(data, actions){
         var days = planEl.value, tg = tgEl.value.trim();
+        var base = PLANS[days], f = fee(base), total = r2(base + f);
+        var name = BRAND + " Premium - " + days + " days";
+        var breakdown = { item_total: { currency_code: "USD", value: base.toFixed(2) } };
+        if (f > 0) breakdown.handling = { currency_code: "USD", value: f.toFixed(2) };
         return actions.order.create({
           purchase_units: [{
-            description: "Wolfy Bot Premium \u2014 " + days + " days",
+            description: name,
             custom_id: "web_" + tg + "_" + days,
-            amount: { currency_code: "USD", value: PLANS[days] }
-          }]
+            invoice_id: "web_" + tg + "_" + days + "_" + Date.now(),
+            amount: { currency_code: "USD", value: total.toFixed(2), breakdown: breakdown },
+            items: [{ name: name, quantity: "1", category: "DIGITAL_GOODS",
+                      description: "Premium access to the " + BRAND + " Telegram bot for " + days + " days",
+                      unit_amount: { currency_code: "USD", value: base.toFixed(2) } }]
+          }],
+          application_context: { shipping_preference: "NO_SHIPPING" }
         });
       },
       onApprove: function(data, actions){
@@ -210,7 +234,7 @@ form.co .hint{color:var(--muted);font-size:.95rem;margin:.3rem 0 0}
           var pu = (d.purchase_units && d.purchase_units[0]) || {};
           var cap = (pu.payments && pu.payments.captures && pu.payments.captures[0]) || {};
           var days = planEl.value, tg = tgEl.value.trim();
-          var amt = cap.amount ? (cap.amount.value + " " + cap.amount.currency_code) : (PLANS[days] + " USD");
+          var amt = cap.amount ? (cap.amount.value + " " + cap.amount.currency_code) : "";
           var txn = cap.id || d.id;
           var payer = ((d.payer && d.payer.name) ? (d.payer.name.given_name + " " + d.payer.name.surname) : "") +
                       ((d.payer && d.payer.email_address) ? " (" + d.payer.email_address + ")" : "");
